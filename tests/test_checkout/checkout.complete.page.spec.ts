@@ -11,13 +11,13 @@ test("Check: the Checkout Complete Page is not accessible without making a purch
     await loginPage.login(standardUser, standardPassword);
     await expect(
         page,
-        "On successfult login the user is redirected to the Inventory Page",
+        "On successful login the user is redirected to the Inventory Page",
     ).toHaveURL(InventoryPage.url);
 
     await page.goto(CheckoutCompletePage.url);
     await expect(
         page,
-        "The Checkout Complete page must not be accessible without makinga a purchase",
+        "The Checkout Complete page must not be accessible without making a purchase",
     ).not.toHaveURL(CheckoutCompletePage.url);
 });
 
@@ -69,7 +69,7 @@ test.describe("Checkout Complete Page: Page Structure", () => {
                 await test.step("Check: order completion text", async () => {
                     const expectedContent = /^Your order has been dispatched/;
                     const orderCompletionText =
-                        checkoutCompletePage.locatOrderCompletionText();
+                        checkoutCompletePage.locateOrderCompletionText();
 
                     await expect(orderCompletionText).toHaveText(
                         expectedContent,
@@ -94,13 +94,13 @@ test.describe("Checkout Complete Page: Page Structure", () => {
     }
 });
 
-test.describe("Checkout Completes Page: Navigation", () => {
+test.describe("Checkout Complete Page: Navigation", () => {
     // parametrization: checking out with different number of products
     for (const numberOfProducts of productsCount) {
         test.describe(`Checking out ${numberOfProducts} product(s): `, () => {
             test.use({ numberOfProducts });
 
-            test("Check: BackHome button sends user to InventoryPage", async ({
+            test("Check: Back Home button sends user to InventoryPage", async ({
                 checkoutCompletePage,
                 page,
             }) => {
@@ -120,12 +120,14 @@ test.describe("Checkout Completes Page: Navigation", () => {
 
                 await generatePDFButton.click();
                 const download = await downloadPromise;
-                const pdfFile = await readFile(await download.path());
 
                 expect(await download.failure()).toBeNull();
+                const pdfFile = await readFile(await download.path());
+
                 expect(download.suggestedFilename()).toMatch(
                     /^swag-labs-order-\d{4}-\d{2}-\d{2}_\d{2}-\d{2}-\d{2}\.pdf$/,
                 );
+
                 expect(pdfFile.subarray(0, 5).toString()).toBe("%PDF-");
 
                 await expect(page).toHaveURL(checkoutCompletePage.url);

@@ -212,7 +212,7 @@ export class CheckoutCompletePage extends CheckoutBaseCompletePage {
         return this.page.getByTestId("complete-header");
     }
 
-    locatOrderCompletionText(): Locator {
+    locateOrderCompletionText(): Locator {
         return this.page.getByTestId("complete-text");
     }
 

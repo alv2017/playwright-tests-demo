@@ -12,10 +12,12 @@ import { shoppingCartPageFixture } from "../fixtures/page_fixtures/shopping.cart
 import type {
     CheckoutStepOnePage,
     CheckoutStepTwoPage,
+    CheckoutCompletePage,
 } from "../pages/CheckoutPages";
 import {
     checkoutStepOnePageFixture,
     checkoutStepTwoPageFixture,
+    checkoutCompletePageFixture,
 } from "../fixtures/page_fixtures/checkout.page.fixture";
 
 type PageOptions = {
@@ -28,6 +30,7 @@ type PageFixtures = {
     shoppingCartPage: ShoppingCartPage;
     checkoutStepOnePage: CheckoutStepOnePage;
     checkoutStepTwoPage: CheckoutStepTwoPage;
+    checkoutCompletePage: CheckoutCompletePage;
 };
 
 export const test = base.extend<PageFixtures & PageOptions>({
@@ -37,6 +40,7 @@ export const test = base.extend<PageFixtures & PageOptions>({
     shoppingCartPage: shoppingCartPageFixture,
     checkoutStepOnePage: checkoutStepOnePageFixture,
     checkoutStepTwoPage: checkoutStepTwoPageFixture,
+    checkoutCompletePage: checkoutCompletePageFixture,
 });
 
 export { expect } from "@playwright/test";

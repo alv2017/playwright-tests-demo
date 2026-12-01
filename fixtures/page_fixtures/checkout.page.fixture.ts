@@ -2,6 +2,7 @@ import { Page } from "@playwright/test";
 import {
     CheckoutStepOnePage,
     CheckoutStepTwoPage,
+    CheckoutCompletePage,
 } from "../../pages/CheckoutPages";
 
 export const checkoutStepOnePageFixture = async (
@@ -20,4 +21,16 @@ export const checkoutStepTwoPageFixture = async (
     const checkoutStepTwoPage = new CheckoutStepTwoPage(page, numberOfProducts);
     await checkoutStepTwoPage.navigate();
     await use(checkoutStepTwoPage);
+};
+
+export const checkoutCompletePageFixture = async (
+    { page, numberOfProducts }: { page: Page; numberOfProducts: number },
+    use: (checkoutCompletePage: CheckoutCompletePage) => Promise<void>,
+) => {
+    const checkoutCompletePage = new CheckoutCompletePage(
+        page,
+        numberOfProducts,
+    );
+    await checkoutCompletePage.navigate();
+    await use(checkoutCompletePage);
 };

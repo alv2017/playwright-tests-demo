@@ -198,8 +198,35 @@ class CheckoutBaseCompletePage extends BasePage {
             this.page,
             this.numberOfProducts,
         );
+        await checkoutStepTwo.navigate();
         await checkoutStepTwo.locateFinishButton().click();
     }
 }
 
-export class CheckoutCompletePage extends CheckoutBaseCompletePage {}
+export class CheckoutCompletePage extends CheckoutBaseCompletePage {
+    locateSecondaryHeader(): Locator {
+        return this.page.getByTestId("secondary-header").getByTestId("title");
+    }
+
+    locateOrderCompletionHeader(): Locator {
+        return this.page.getByTestId("complete-header");
+    }
+
+    locatOrderCompletionText(): Locator {
+        return this.page.getByTestId("complete-text");
+    }
+
+    locateBackHomeButton(): Locator {
+        return this.page.getByRole("button", {
+            name: "Back Home",
+            exact: true,
+        });
+    }
+
+    locateGeneratePDFButton(): Locator {
+        return this.page.getByRole("button", {
+            name: "Generate PDF order",
+            exact: true,
+        });
+    }
+}
